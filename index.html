@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Complete Feasibility Study Form - Multi-Section</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="Complete Feasibility Study Form Mockup" name="description">
+    <meta content="Kingsway Business Systems LTD" name="author">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        /* Custom Styles to match the form structure and color scheme */
+        body {
+            background-color: #f8f8fb;
+            padding: 20px;
+        }
+        
+        .card {
+            box-shadow: 0 0.75rem 1.5rem rgba(18, 38, 63, .03);
+        }
+
+        /* Styles for the Step Navigation Bar (Tab Structure) */
+        .step-navbar {
+            display: flex;
+            background-color: #2a3042;
+            border-radius: 5px 5px 0 0;
+            margin-bottom: 0; /* Remove gap before content */
+            padding: 0;
+            list-style: none;
+        }
+        
+        .step-navbar li {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 14px;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .step-navbar li:last-child {
+            border-right: none;
+        }
+
+        .step-navbar li.active-step {
+            background-color: #556ee6; /* Active/Visited Color (Blue) */
+            color: #fff;
+        }
+
+        .step-navbar li.current-step {
+            background-color: #3f475d; /* Current Section Color (Darker Grey/Blue) */
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .step-navbar .step-number {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            line-height: 25px;
+            margin-right: 5px;
+            font-size: 12px;
+        }
+
+        /* Content Pane Styling */
+        .tab-pane {
+            display: none;
+            padding: 20px 24px;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+        }
+        
+        .section-heading {
+            border-top: 1px solid #dee2e6;
+            padding-top: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .sub-section-title {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            color: #556ee6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <div class="form-header">
+                    <h4>Feasibility Study</h4>
+                    <div>
+                        <button type="button" class="btn btn-warning me-2 save-draft">Save As Draft</button>
+                        <button type="button" class="btn btn-secondary close-form">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body p-0">
+                <ul class="step-navbar" id="step-nav">
+                    <li data-step="1" class="current-step">
+                        <span class="step-number">1</span>
+                        Project Profile
+                    </li>
+                    <li data-step="2">
+                        <span class="step-number">2</span>
+                        Market/Demand Analysis
+                    </li>
+                    <li data-step="3">
+                        <span class="step-number">3</span>
+                        Technical or Engineering Analysis
+                    </li>
+                    <li data-step="4">
+                        <span class="step-number">4</span>
+                        Env, Climate & Social Impact Analysis
+                    </li>
+                    <li data-step="5">
+                        <span class="step-number">5</span>
+                        Human Res & Admin Support Analysis
+                    </li>
+                    <li data-step="6">
+                        <span class="step-number">6</span>
+                        Financial Analysis
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="form-tab-content">
+                    
+                    <div class="tab-pane active" id="step-1" role="tabpanel">
+                        <h5 class="mb-4">Project Profile</h5>
+                        <form id="form-step-1">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="project-name" class="form-label">Project Name</label>
+                                    <input type="text" class="form-control" id="project-name" placeholder="Select Approved PCN or Pre-Feasibility Study">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="project-ref-number" class="form-label">Project Reference Number</label>
+                                    <input type="text" class="form-control" id="project-ref-number" readonly>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="date-approval" class="form-label">Date of Approval of the Pre-Feasibility</label><input type="date" class="form-control" id="date-approval" placeholder="DD-MM-YYYY"></div>
+                                <div class="col-md-6"><label for="ministry" class="form-label">Ministry</label><input type="text" class="form-control" id="ministry"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="implementing-agency" class="form-label">Implementation Agency (ies) (MDA)</label><input type="text" class="form-control" id="implementing-agency"></div>
+                                <div class="col-md-6"><label for="initiating-dept" class="form-label">Initiating Department/ Division/ Section/Unit</label><input type="text" class="form-control" id="initiating-dept"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="budget-vote" class="form-label">Budget vote (where applicable)</label><input type="text" class="form-control" id="budget-vote"></div>
+                                <div class="col-md-6"><label for="estimated-cost" class="form-label">Estimated Project Cost</label><input type="text" class="form-control text-end" id="estimated-cost" value="0.00"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="mtef-sector" class="form-label">MTEF Sector</label><input type="text" class="form-control" id="mtef-sector"></div>
+                                <div class="col-md-6"><label for="accounting-officer" class="form-label">Accounting Officer</label><input type="text" class="form-control" id="accounting-officer"></div>
+                            </div>
+                            <hr class="mt-4 mb-4"><h6 class="mb-3">Official Contact Details</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="contact-email" class="form-label">Email Address:</label><input type="email" class="form-control" id="contact-email"></div>
+                                <div class="col-md-6"><label for="contact-phone" class="form-label">Telephone Number:</label><input type="tel" class="form-control" id="contact-phone"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="postal-address" class="form-label">Postal Address:</label><input type="text" class="form-control" id="postal-address"></div>
+                                <div class="col-md-6"><label for="physical-address" class="form-label">Physical Address:</label><input type="text" class="form-control" id="physical-address"></div>
+                            </div>
+                            <hr class="mt-4 mb-4"><h6 class="mb-3">Project Location & Threshold</h6>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="geographic-type" class="form-label">Project Geographic location Type</label><input type="text" class="form-control" id="geographic-type"></div>
+                                <div class="col-md-6"><label for="project-threshold" class="form-label">Project Threshold</label><input type="text" class="form-control" id="project-threshold"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-12"><label for="geographic-location" class="form-label">Project Geographical Location (Longitude latitude)</label><textarea class="form-control" id="geographic-location" rows="2"></textarea></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-3"><label for="county" class="form-label">County</label><input type="text" class="form-control" id="county"></div>
+                                <div class="col-md-3"><label for="sub-county" class="form-label">Sub-County</label><input type="text" class="form-control" id="sub-county"></div>
+                                <div class="col-md-3"><label for="ward" class="form-label">Ward</label><input type="text" class="form-control" id="ward"></div>
+                                <div class="col-md-3"><label for="village" class="form-label">Village</label><input type="text" class="form-control" id="village"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6"><label for="planned-start-date" class="form-label">Planned Start Date</label><input type="date" class="form-control" id="planned-start-date" placeholder="DD-MM-YYYY"></div>
+                                <div class="col-md-6"><label for="planned-end-date" class="form-label">Planned End Date</label><input type="date" class="form-control" id="planned-end-date" placeholder="DD-MM-YYYY"></div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-12"><label for="executive-summary" class="form-label">Executive Summary <i class='bx bx-info-circle text-warning' data-bs-toggle="tooltip" title="A brief, high-level overview of the entire study."></i></label><textarea class="form-control" id="executive-summary" rows="4"></textarea></div>
+                            </div>
+                            
+                            <div class="section-heading">Section 1: Introduction <i class='bx bx-info-circle text-warning' data-bs-toggle="tooltip" title="Detailed background and objectives of the project."></i></div>
+                            <div class="row mb-3">
+                                <div class="col-12"><textarea class="form-control" rows="8"></textarea></div>
+                            </div>
+
+                            <div class="d-flex justify-content-end mt-4">
+                                <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="2">Next: Market/Demand Analysis &rarr;</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane" id="step-2" role="tabpanel">
+                        <h5 class="mb-4">Market/Demand Analysis</h5>
+                        <form id="form-step-2">
+
+                            <div class="section-heading">Section 2.1: Problem Definition & Market Need</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Detailed Problem Definition and Project Rationale:</label>
+                                    <textarea class="form-control" rows="5" placeholder="Describe the current problem and how the project addresses it."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 2.2: Demand Forecast and Analysis</div>
+                            <div class="sub-section-title">A. Demand & Supply Gap</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Summary of Demand & Supply Gap (Quantitative and Qualitative):</label>
+                                    <textarea class="form-control" rows="5" placeholder="Provide data and analysis showing the gap the project will fill."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="sub-section-title">B. Stakeholder/Beneficiary Analysis</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Identification of Key Beneficiaries and Stakeholders:</label>
+                                    <textarea class="form-control" rows="4" placeholder="List primary beneficiaries, their number, and expected impact."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 2.3: Recommended Project Size and Implementation Schedule</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Recommended Scale and Phasing (Based on Demand Analysis):</label>
+                                    <textarea class="form-control" rows="4" placeholder="Detail the optimal project scale and proposed timeline."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="1">&larr; Previous: Project Profile</button>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                    <button type="button" class="btn btn-primary next-step" data-next="3">Next: Technical Analysis &rarr;</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane" id="step-3" role="tabpanel">
+                        <h5 class="mb-4">Technical or Engineering Analysis</h5>
+                        <form id="form-step-3">
+                            <div class="section-heading">Section 3.1: Technical Options and Selection</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Description and Evaluation of Technical Alternatives:</label>
+                                    <textarea class="form-control" rows="5" placeholder="Compare 2-3 technical options, including reasons for selection."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 3.2: Project Inputs and Outputs</div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Required Raw Materials / Key Inputs (Specify Source):</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Expected Outputs / Deliverables (Include Quantity/KPIs):</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 3.3: Location and Site Analysis</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Assessment of Proposed Site (Accessibility, Utilities, Topography):</label>
+                                    <textarea class="form-control" rows="5"></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 3.4: Technology and Equipment</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Summary of Key Technology and Major Equipment Requirements:</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="2">&larr; Previous: Market/Demand Analysis</button>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                    <button type="button" class="btn btn-primary next-step" data-next="4">Next: Env, Climate & Social Impact &rarr;</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane" id="step-4" role="tabpanel">
+                        <h5 class="mb-4">Env, Climate & Social Impact Analysis</h5>
+                        <form id="form-step-4">
+                            <div class="section-heading">Section 4.1: Environmental and Climate Impact Assessment</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Summary of Potential Environmental Impacts (Positive and Negative):</label>
+                                    <textarea class="form-control" rows="5" placeholder="E.g., carbon footprint, water use, waste generation."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 4.2: Social Impact and Resettlement</div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Potential Social Impacts (E.g., employment, health, culture):</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Land Acquisition and Resettlement Requirements:</label>
+                                    <textarea class="form-control" rows="4" placeholder="If applicable, describe R&R plan status."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 4.3: Mitigation and Enhancement Measures</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Mitigation Measures for Negative Impacts:</label>
+                                    <textarea class="form-control" rows="4" placeholder="List specific steps to reduce adverse effects."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="3">&larr; Previous: Technical Analysis</button>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                    <button type="button" class="btn btn-primary next-step" data-next="5">Next: Human Res & Admin Support &rarr;</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="tab-pane" id="step-5" role="tabpanel">
+                        <h5 class="mb-4">Human Resources & Administrative Support Analysis</h5>
+                        <form id="form-step-5">
+                            <div class="section-heading">Section 5.1: HR Requirements (Development and Operation)</div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Required Staff during Development/Construction Phase:</label>
+                                    <textarea class="form-control" rows="4" placeholder="E.g., Project Managers, Engineers, Contractors."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Required Staff during Operation Phase:</label>
+                                    <textarea class="form-control" rows="4" placeholder="E.g., Technicians, Administrators, Maintenance Crew."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 5.2: Skills and Training Gap</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Analysis of Current vs. Required Skill Set and Proposed Training Plan:</label>
+                                    <textarea class="form-control" rows="5"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 5.3: Administrative and Institutional Arrangements</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Proposed Project Management/Institutional Structure:</label>
+                                    <textarea class="form-control" rows="5" placeholder="Detail the organizational setup, reporting lines, and support required."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="4">&larr; Previous: Env, Climate & Social Impact</button>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                    <button type="button" class="btn btn-primary next-step" data-next="6">Next: Financial Analysis &rarr;</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tab-pane" id="step-6" role="tabpanel">
+                        <h5 class="mb-4">Financial Analysis</h5>
+                        <form id="form-step-6">
+                            <div class="section-heading">Section 6.1: Estimated Project Cost Breakdown</div>
+                            <p class="sub-section-title">Use separate attachments for detailed cost tables.</p>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Total Capital Expenditure (CAPEX) Estimate (Ksh):</label>
+                                    <input type="text" class="form-control text-end" value="0.00">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Estimated Annual Operational Expenditure (OPEX) (Ksh):</label>
+                                    <input type="text" class="form-control text-end" value="0.00">
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 6.2: Project Financing Plan</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Proposed Sources of Funding and Structure (E.g., GoK Budget, Loan, PPP):</label>
+                                    <textarea class="form-control" rows="4"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="section-heading">Section 6.3: Financial Viability Indicators</div>
+                            <div class="row mb-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Financial Net Present Value (FNPV):</label>
+                                    <input type="text" class="form-control text-end">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Financial Internal Rate of Return (FIRR) (%):</label>
+                                    <input type="text" class="form-control text-end">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Payback Period (Years):</label>
+                                    <input type="text" class="form-control text-end">
+                                </div>
+                            </div>
+                            
+                            <div class="section-heading">Section 6.4: Risk and Sensitivity Analysis</div>
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label">Summary of Key Financial Risks and Sensitivity Analysis Results:</label>
+                                    <textarea class="form-control" rows="5"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="5">&larr; Previous: Human Res & Admin Support</button>
+                                <div class="d-flex">
+                                    <button type="button" class="btn btn-warning me-2 save-draft">Save Draft</button>
+                                    <button type="button" class="btn btn-success submit-final">Submit Feasibility Study</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var stepNav = document.getElementById('step-nav');
+            var tabs = document.querySelectorAll('.tab-pane');
+            var navItems = stepNav.querySelectorAll('li');
+
+            // --- Function to switch tabs ---
+            function showStep(stepNumber) {
+                var targetId = 'step-' + stepNumber;
+                
+                // Hide all tabs
+                tabs.forEach(tab => tab.classList.remove('active'));
+                
+                // Show the target tab
+                var targetTab = document.getElementById(targetId);
+                if (targetTab) {
+                    targetTab.classList.add('active');
+                }
+
+                // Update navigation state
+                navItems.forEach(item => {
+                    var itemStep = parseInt(item.getAttribute('data-step'));
+                    item.classList.remove('current-step', 'active-step');
+
+                    if (itemStep < stepNumber) {
+                        item.classList.add('active-step'); // Visited
+                    } else if (itemStep === stepNumber) {
+                        item.classList.add('current-step'); // Current
+                    }
+                });
+            }
+
+            // --- Event Listeners for Navigation Bar ---
+            stepNav.addEventListener('click', function(e) {
+                var listItem = e.target.closest('li');
+                if (listItem && listItem.hasAttribute('data-step')) {
+                    var step = parseInt(listItem.getAttribute('data-step'));
+                    showStep(step);
+                }
+            });
+
+            // --- Event Listeners for NEXT buttons ---
+            document.querySelectorAll('.next-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    var nextStep = parseInt(this.getAttribute('data-next'));
+                    showStep(nextStep);
+                    window.scrollTo(0, 0); // Scroll to top of the form on change
+                });
+            });
+
+            // --- Event Listeners for PREVIOUS buttons ---
+            document.querySelectorAll('.prev-step').forEach(button => {
+                button.addEventListener('click', function() {
+                    var prevStep = parseInt(this.getAttribute('data-prev'));
+                    showStep(prevStep);
+                    window.scrollTo(0, 0); // Scroll to top of the form on change
+                });
+            });
+
+            // --- Tooltip Initialization ---
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            });
+
+            // --- Mock Draft/Submit/Close Actions (Completed function) ---
+            document.querySelectorAll('.save-draft').forEach(button => {
+                button.addEventListener('click', function() {
+                    alert('Draft saved successfully!');
+                });
+            });
+
+            document.querySelector('.submit-final').addEventListener('click', function() {
+                alert('Feasibility Study submitted for review!');
+            });
+            
+            document.querySelector('.close-form').addEventListener('click', function() {
+                alert('Closing the Feasibility Study form.');
+            });
+
+        });
+    </script>
+</body>
+</html>
